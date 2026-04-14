@@ -19,14 +19,13 @@
 
 package com.sk89q.worldedit.neoforge;
 
+import com.google.common.collect.Sets;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
-import java.util.Collections;
-import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArraySet;
@@ -36,9 +35,9 @@ import java.util.concurrent.CopyOnWriteArraySet;
  */
 public class ThreadSafeCache {
 
-    private static final long REFRESH_DELAY = 1000 * 30;
+    private static final long REFRESH_DELAY = 1000L * 30L;
     private static final ThreadSafeCache INSTANCE = new ThreadSafeCache();
-    private Set<UUID> onlineIds = Collections.emptySet();
+    private Set<UUID> onlineIds = Sets.newHashSet();
     private long lastRefresh = 0;
 
     /**
@@ -55,7 +54,7 @@ public class ThreadSafeCache {
         long now = System.currentTimeMillis();
 
         if (now - lastRefresh > REFRESH_DELAY) {
-            Set<UUID> onlineIds = new HashSet<>();
+            Set<UUID> onlineIds = Sets.newHashSet();
 
             MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
             if (server == null) {
